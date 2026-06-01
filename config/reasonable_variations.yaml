@@ -1,0 +1,133 @@
+# 合理变异判定规则配置
+# 允许用户配置「合理变异」的判定规则
+# 当患者满足特定条件时，允许跳过某些检查或操作
+
+# 合理变异规则
+reasonable_variation_rules:
+  # 合并症相关规则（当患者有特定合并症时，允许的变异）
+  comorbidity_rules:
+    - operation_code: "LAB_BLOOD_GLUCOSE"  # 血糖检测
+      condition_type: "comorbidity"
+      condition_value: "diabetes"
+      description: "糖尿病患者需加密血糖监测，可延迟但不可缺失"
+      severity_override: "reasonable"
+
+    - operation_code: "CARDIO_ENZYMES"  # 心肌酶检测
+      condition_type: "comorbidity"
+      condition_value: "heart_disease"
+      description: "心脏病患者需定期监测心肌酶谱"
+      severity_override: "reasonable"
+
+    - operation_code: "LIVER_FUNCTION"  # 肝功能检测
+      condition_type: "comorbidity"
+      condition_value: "liver_disease"
+      description: "肝病患者需加密肝功能监测"
+      severity_override: "reasonable"
+
+    - operation_code: "KIDNEY_FUNCTION"  # 肾功能检测
+      condition_type: "comorbidity"
+      condition_value: "kidney_disease"
+      description: "肾病患者需加密肾功能监测"
+      severity_override: "reasonable"
+
+  # 急诊情况下的变异规则
+  emergency_rules:
+    - operation_code: "SURGERY_DELAY"  # 手术延迟
+      condition_type: "emergency"
+      condition_value: "true"
+      description: "急诊患者可因病情不稳定推迟非紧急手术"
+      severity_override: "reasonable"
+
+    - operation_code: "ICU_TRANSFER"  # ICU转出延迟
+      condition_type: "emergency"
+      condition_value: "true"
+      description: "急诊患者病情不稳定时可延迟转出ICU"
+      severity_override: "reasonable"
+
+  # 患者主动要求的变异规则
+  patient_request_rules:
+    - operation_code: "DISCHARGE_DELAY"  # 延迟出院
+      condition_type: "patient_consent"
+      condition_value: "true"
+      description: "患者或家属要求延迟出院观察"
+      severity_override: "reasonable"
+
+    - operation_code: "EXTRA_MEDICATION"  # 额外用药
+      condition_type: "patient_consent"
+      condition_value: "true"
+      description: "患者知情同意的额外用药"
+      severity_override: "reasonable"
+
+  # 年龄相关的合理变异
+  age_rules:
+    - operation_code: "ADVANCED_IMAGING"  # 高级影像检查
+      condition_type: "age"
+      condition_value: "gte_80"
+      description: "80岁以上患者可酌情减少高级影像检查"
+      severity_override: "reasonable"
+
+    - operation_code: "INVASIVE_PROCEDURE"  # 有创操作
+      condition_type: "age"
+      condition_value: "gte_85"
+      description: "85岁以上患者可酌情减少有创操作"
+      severity_override: "reasonable"
+
+# 患者特征数据库（用于匹配规则）
+# 这些特征通常来自患者档案或入院评估
+patient_characteristics:
+  - code: "diabetes"
+    name: "糖尿病"
+    category: "comorbidity"
+
+  - code: "hypertension"
+    name: "高血压"
+    category: "comorbidity"
+
+  - code: "heart_disease"
+    name: "心脏病"
+    category: "comorbidity"
+
+  - code: "liver_disease"
+    name: "肝病"
+    category: "comorbidity"
+
+  - code: "kidney_disease"
+    name: "肾病"
+    category: "comorbidity"
+
+  - code: "copd"
+    name: "慢性阻塞性肺疾病"
+    category: "comorbidity"
+
+  - code: "stroke_history"
+    name: "脑卒中病史"
+    category: "comorbidity"
+
+  - code: "emergency"
+    name: "急诊入院"
+    category: "admission_type"
+
+  - code: "patient_consent"
+    name: "患者知情同意"
+    category: "consent"
+
+# 匹配优先级（数字越小优先级越高）
+match_priority:
+  - rule_type: "emergency"
+    priority: 1
+
+  - rule_type: "comorbidity"
+    priority: 2
+
+  - rule_type: "patient_request"
+    priority: 3
+
+  - rule_type: "age"
+    priority: 4
+
+# 注释说明
+# - operation_code: 操作编码，需与路径模板中的编码匹配
+# - condition_type: 条件类型（comorbidity/emergency/patient_consent/age）
+# - condition_value: 条件值（如 diabetes/true/patient_consent/gte_80）
+# - severity_override: 严重程度覆盖（reasonable/execution_miss/quality_issue）
+# - 年龄条件值格式：gte_80 表示 >= 80, lt_18 表示 < 18

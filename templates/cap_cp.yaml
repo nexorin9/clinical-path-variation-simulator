@@ -1,0 +1,236 @@
+# 社区获得性肺炎（CAP）临床路径模板
+# 参考：《社区获得性肺炎临床路径》卫健委版
+
+id: cap_cp_v1
+name: 社区获得性肺炎临床路径
+disease_code: J18.9
+disease_name: 社区获得性肺炎
+description: 标准住院流程为7-14天，适用轻中度CAP患者（住院治疗）
+version: "1.0"
+created_date: "2024-01-15"
+
+phases:
+  - name: 初步评估与诊断
+    phase_type: diagnosis
+    start_day: 0
+    end_day: 1
+    description: 入院评估，明确诊断，评估严重程度（PSI/PORT或CURB-65）
+    operations:
+      - code: E001
+        name: 胸部X线正侧位片
+        operation_type: examination
+        required: true
+        min_day: 0
+        max_day: 0
+        description: 明确肺部浸润影
+        department: 放射科
+      - code: E002
+        name: 血常规
+        operation_type: lab_test
+        required: true
+        min_day: 0
+        max_day: 0
+        description: 白细胞计数、中性粒细胞比例
+        department: 检验科
+      - code: E003
+        name: 痰培养
+        operation_type: lab_test
+        required: true
+        min_day: 0
+        max_day: 1
+        description: 入院时留取合格痰标本
+        department: 检验科
+      - code: E004
+        name: 血培养（两套）
+        operation_type: lab_test
+        required: true
+        min_day: 0
+        max_day: 1
+        description: 发热患者留取
+        department: 检验科
+      - code: E005
+        name: 肝肾功能
+        operation_type: lab_test
+        required: true
+        min_day: 0
+        max_day: 1
+        description: 评估器官功能
+        department: 检验科
+      - code: E006
+        name: 动脉血气分析
+        operation_type: examination
+        required: true
+        min_day: 0
+        max_day: 1
+        description: 评估氧合情况
+        department: 呼吸科
+      - code: T001
+        name: 心电监护
+        operation_type: treatment
+        required: false
+        min_day: 0
+        max_day: 3
+        description: 重症患者
+        department: 呼吸科
+      - code: M001
+        name: 抗菌药物治疗
+        operation_type: medication
+        required: true
+        min_day: 0
+        max_day: 1
+        description: 经验性抗感染（呼吸喹诺酮或β内酰胺+大环内酯）
+        department: 呼吸科
+
+  - name: 治疗期
+    phase_type: treatment
+    start_day: 1
+    end_day: 7
+    description: 抗感染治疗48-72小时后评估疗效，必要时调整方案
+    operations:
+      - code: E007
+        name: 复查胸部X线
+        operation_type: examination
+        required: false
+        min_day: 3
+        max_day: 7
+        description: 评估治疗疗效
+        department: 放射科
+      - code: E008
+        name: 复查血常规
+        operation_type: lab_test
+        required: true
+        min_day: 2
+        max_day: 4
+        description: 评估感染控制情况
+        department: 检验科
+      - code: T002
+        name: 氧疗
+        operation_type: treatment
+        required: false
+        min_day: 0
+        max_day: 7
+        description: 低氧血症患者鼻导管或面罩吸氧
+        department: 呼吸科
+      - code: T003
+        name: 雾化吸入
+        operation_type: treatment
+        required: false
+        min_day: 1
+        max_day: 7
+        description: 祛痰治疗
+        department: 呼吸科
+      - code: M002
+        name: 静脉补液
+        operation_type: medication
+        required: true
+        min_day: 0
+        max_day: 5
+        description: 保证液体入量
+        department: 呼吸科
+      - code: A001
+        name: 症状评估
+        operation_type: assessment
+        required: true
+        min_day: 3
+        max_day: 7
+        description: 体温、咳嗽咳痰、呼吸困难
+        department: 呼吸科
+
+  - name: 康复期
+    phase_type: recovery
+    start_day: 7
+    end_day: 10
+    description: 症状好转，稳定后转为口服药物治疗
+    operations:
+      - code: E009
+        name: 出院前实验室检查
+        operation_type: lab_test
+        required: true
+        min_day: 6
+        max_day: 9
+        description: 血常规、肝肾功能
+        department: 检验科
+      - code: M003
+        name: 降阶梯抗感染（口服）
+        operation_type: medication
+        required: true
+        min_day: 5
+        max_day: 10
+        description: 病情稳定后改为口服药物
+        department: 呼吸科
+      - code: ED001
+        name: 出院健康教育
+        operation_type: education
+        required: true
+        min_day: 7
+        max_day: 10
+        description: 戒烟、休息、门诊随访重要性
+        department: 呼吸科
+      - code: A002
+        name: 出院风险评估
+        operation_type: assessment
+        required: true
+        min_day: 7
+        max_day: 10
+        description: CURB-65评分评估预后
+        department: 呼吸科
+
+  - name: 出院评估与随访
+    phase_type: discharge
+    start_day: 10
+    end_day: 14
+    description: 完成出院评估，预约随访，复查胸部X线
+    operations:
+      - code: E010
+        name: 出院前胸部X线
+        operation_type: examination
+        required: false
+        min_day: 10
+        max_day: 14
+        description: 评估肺部炎症吸收情况
+        department: 放射科
+      - code: A003
+        name: 出院评估
+        operation_type: assessment
+        required: true
+        min_day: 10
+        max_day: 14
+        description: 体温正常3天以上，症状明显好转
+        department: 呼吸科
+      - code: A004
+        name: 用药指导
+        operation_type: education
+        required: true
+        min_day: 10
+        max_day: 14
+        description: 完成整个疗程的重要性
+        department: 呼吸科
+      - code: D001
+        name: 开具出院证明
+        operation_type: discharge
+        required: true
+        min_day: 10
+        max_day: 14
+        description: 出院小结、疾病证明
+        department: 呼吸科
+      - code: D002
+        name: 预约随访
+        operation_type: discharge
+        required: true
+        min_day: 10
+        max_day: 14
+        description: 2-4周后呼吸科门诊复查
+        department: 呼吸科
+
+metadata:
+  typical_length_of_stay: 7-14
+  total_cost_estimate: "8000-15000"
+  common_complications:
+    - 胸腔积液
+    - 脓胸
+    - 呼吸衰竭
+    - 败血症
+  quality_indicators:
+    - 抗菌药物使用时间（平均）<10天
+    - 住院死亡率<5%
+    - 30天再入院率<10%

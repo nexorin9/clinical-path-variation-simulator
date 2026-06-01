@@ -1,0 +1,124 @@
+{
+  "generated_at": "2026-06-02T00:14:14.437449",
+  "total_patients": 10,
+  "path_id": "ami_cp_v1",
+  "path_name": "急性ST段抬高型心肌梗死（STEMI）临床路径",
+  "variation_distribution": {
+    "normal": 3,
+    "delay": 3,
+    "missing": 2,
+    "extra": 2
+  },
+  "patients": [
+    {
+      "patient_id": "S001",
+      "path_id": "ami_cp_v1",
+      "variation_type": "missing",
+      "expected_missing": [
+        {
+          "operation_code": "ED001",
+          "reason": "合理变异-患者主动要求延迟出院"
+        }
+      ],
+      "expected_delayed": [],
+      "expected_extra": [],
+      "expected_reordered": []
+    },
+    {
+      "patient_id": "S002",
+      "path_id": "ami_cp_v1",
+      "variation_type": "delay",
+      "expected_missing": [],
+      "expected_delayed": [],
+      "expected_extra": [],
+      "expected_reordered": []
+    },
+    {
+      "patient_id": "S003",
+      "path_id": "ami_cp_v1",
+      "variation_type": "normal",
+      "expected_missing": [],
+      "expected_delayed": [],
+      "expected_extra": [],
+      "expected_reordered": []
+    },
+    {
+      "patient_id": "S004",
+      "path_id": "ami_cp_v1",
+      "variation_type": "extra",
+      "expected_missing": [],
+      "expected_delayed": [],
+      "expected_extra": [
+        {
+          "operation_code": "E002",
+          "operation_name": "心肌损伤标志物检测"
+        }
+      ],
+      "expected_reordered": []
+    },
+    {
+      "patient_id": "S005",
+      "path_id": "ami_cp_v1",
+      "variation_type": "delay",
+      "expected_missing": [],
+      "expected_delayed": [],
+      "expected_extra": [],
+      "expected_reordered": []
+    },
+    {
+      "patient_id": "S006",
+      "path_id": "ami_cp_v1",
+      "variation_type": "missing",
+      "expected_missing": [
+        {
+          "operation_code": "ED001",
+          "reason": "合理变异-患者主动要求延迟出院"
+        }
+      ],
+      "expected_delayed": [],
+      "expected_extra": [],
+      "expected_reordered": []
+    },
+    {
+      "patient_id": "S007",
+      "path_id": "ami_cp_v1",
+      "variation_type": "extra",
+      "expected_missing": [],
+      "expected_delayed": [],
+      "expected_extra": [
+        {
+          "operation_code": "E010",
+          "operation_name": "出院前实验室检查"
+        }
+      ],
+      "expected_reordered": []
+    },
+    {
+      "patient_id": "S008",
+      "path_id": "ami_cp_v1",
+      "variation_type": "delay",
+      "expected_missing": [],
+      "expected_delayed": [],
+      "expected_extra": [],
+      "expected_reordered": []
+    },
+    {
+      "patient_id": "S009",
+      "path_id": "ami_cp_v1",
+      "variation_type": "normal",
+      "expected_missing": [],
+      "expected_delayed": [],
+      "expected_extra": [],
+      "expected_reordered": []
+    },
+    {
+      "patient_id": "S010",
+      "path_id": "ami_cp_v1",
+      "variation_type": "normal",
+      "expected_missing": [],
+      "expected_delayed": [],
+      "expected_extra": [],
+      "expected_reordered": []
+    }
+  ]
+}

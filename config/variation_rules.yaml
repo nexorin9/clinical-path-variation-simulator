@@ -1,0 +1,104 @@
+# 变异检测规则配置
+# 用于配置变异检测引擎的行为参数
+
+# 时间窗口容差配置
+time_windows:
+  # 默认时间窗口容差（天）
+  default_tolerance_days: 1
+
+  # 各操作类型的特定容差
+  operation_tolerance:
+    # 诊断检查类操作：允许延迟天数
+    diagnostic: 2
+    # 检验类操作：允许延迟天数
+    lab_test: 1
+    # 治疗类操作：允许延迟天数
+    treatment: 0
+    # 手术类操作：允许延迟天数
+    surgery: 0
+    # 出院评估类操作：允许提前/延迟天数
+    discharge_assessment: 1
+
+  # 跨阶段时间容忍（当操作跨越阶段边界时）
+  cross_phase_tolerance_days: 2
+
+# 合理变异允许的操作列表
+reasonable_variations:
+  # 合并症相关操作（患者有合并症时允许的变异）
+  comorbidity_related:
+    - operation_code: "LAB_001"  # 糖尿病相关检验
+      condition: "comorbidity=diabetes"
+    - operation_code: "CARDIO_TEST"  # 心脏相关检查
+      condition: "comorbidity=heart_disease"
+
+  # 急诊情况下的操作
+  emergency_override:
+    - operation_code: "EMERGENCY_SURGERY"
+      condition: "emergency=true"
+
+  # 患者主动要求（知情同意）
+  patient_request:
+    - operation_code: "OPTIONAL_MEDICATION"
+      condition: "patient_consent=true"
+
+  # 科室主任/主治医师授权的变更
+  authorized_variation:
+    - operation_code: "ADMIN_APPROVED"
+
+# 严重程度阈值配置
+severity_thresholds:
+  # 时间偏差评分阈值
+  time_deviation_score:
+    minor: 0.3      # 轻微：评分 < 0.3
+    moderate: 0.6   # 中等：0.3 <= 评分 < 0.6
+    severe: 0.8     # 严重：0.6 <= 评分 < 0.8
+    critical: 1.0   # 危急：评分 >= 0.8
+
+  # 缺失操作惩罚权重
+  missing_operation_penalty:
+    critical_operation: 1.0   # 关键操作缺失
+    important_operation: 0.7  # 重要操作缺失
+    normal_operation: 0.4     # 普通操作缺失
+
+  # 延迟天数阈值
+  delay_days:
+    minor: 1        # 轻微延迟：1天
+    moderate: 3     # 中等延迟：1-3天
+    severe: 7       # 严重延迟：3-7天
+    critical: 7     # 危急延迟：>7天
+
+# 变异类型权重配置
+variation_type_weights:
+  missing: 1.0      # 缺失操作（最严重）
+  extra: 0.7        # 额外操作
+  delayed: 0.5      # 延迟操作
+  reordered: 0.3    # 顺序调整
+
+# 变异检测开关
+detection_options:
+  # 是否检测缺失操作
+  detect_missing: true
+  # 是否检测额外操作
+  detect_extra: true
+  # 是否检测延迟操作
+  detect_delayed: true
+  # 是否检测顺序调整
+  detect_reordered: true
+  # 是否检测时间窗口偏差
+  check_time_windows: true
+  # 是否启用严重程度自动评级
+  auto_severity_rating: true
+
+# 白名单：忽略的特定操作（不参与变异检测）
+whitelist_operations:
+  - "ROUTINE_VITAL_SIGNS"      # 日常生命体征测量
+  - "NURSING_ASSESSMENT"       # 护理评估
+  - "MEAL_DELIVERY"            # 餐食配送
+  - "ROUTINE_MEDICATION"       # 常规用药（在医嘱范围内的）
+  - "EDUCATION"                # 健康教育
+
+# 注释说明
+# - operation_code: 操作编码，需与路径模板中的编码匹配
+# - condition: 触发条件（可选），格式为 key=value
+# - 时间窗口容差：允许操作在规定时间前后的弹性范围
+# - 严重程度：用于分级显示和筛选，0-1 评分越高越严重

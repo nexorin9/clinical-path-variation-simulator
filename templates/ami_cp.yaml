@@ -1,0 +1,260 @@
+# 急性心肌梗死（AMI）临床路径模板
+# 参考：《急性冠脉综合征临床路径》卫健委版
+
+id: ami_cp_v1
+name: 急性ST段抬高型心肌梗死（STEMI）临床路径
+disease_code: I21.0
+disease_name: 急性ST段抬高型心肌梗死
+description: 标准住院流程为10-14天，适用标准STEMI患者（出现持续性胸痛、心电图ST段抬高）
+version: "1.0"
+created_date: "2024-01-15"
+
+phases:
+  - name: 急诊评估与诊断
+    phase_type: diagnosis
+    start_day: 0
+    end_day: 1
+    description: 急诊入院，心电监护，确诊STEMI
+    operations:
+      - code: E001
+        name: 心电图（12导联）
+        operation_type: examination
+        required: true
+        min_day: 0
+        max_day: 0
+        description: 首份心电图须在患者入院后10分钟内完成
+        department: 急诊科
+      - code: E002
+        name: 心肌损伤标志物检测
+        operation_type: lab_test
+        required: true
+        min_day: 0
+        max_day: 1
+        description: cTnI/cTnT、CK-MB、Myoglobin
+        department: 检验科
+      - code: E003
+        name: 凝血功能检测
+        operation_type: lab_test
+        required: true
+        min_day: 0
+        max_day: 1
+        description: PT、APTT、INR、血小板计数
+        department: 检验科
+      - code: E004
+        name: 床旁快速检测（POCT）
+        operation_type: examination
+        required: true
+        min_day: 0
+        max_day: 0
+        description: 床旁cTnI检测
+        department: 急诊科
+      - code: T001
+        name: 心电监护
+        operation_type: treatment
+        required: true
+        min_day: 0
+        max_day: 3
+        description: 持续心电监护，监测生命体征
+        department: 心内科
+      - code: M001
+        name: 抗血小板治疗（阿司匹林+氯吡格雷）
+        operation_type: medication
+        required: true
+        min_day: 0
+        max_day: 0
+        description: 负荷剂量阿司匹林300mg + 氯吡格雷300mg
+        department: 心内科
+      - code: M002
+        name: 抗凝治疗（普通肝素）
+        operation_type: medication
+        required: true
+        min_day: 0
+        max_day: 1
+        description: 根据体重调整剂量的普通肝素静脉泵入
+        department: 心内科
+
+  - name: 冠脉造影与介入治疗
+    phase_type: treatment
+    start_day: 1
+    end_day: 3
+    description: 急诊或24小时内行冠脉造影，必要时行PCI
+    operations:
+      - code: E005
+        name: 冠状动脉造影术
+        operation_type: examination
+        required: true
+        min_day: 1
+        max_day: 2
+        description: 诊断性冠脉造影，明确病变位置与程度
+        department: 心内科导管室
+      - code: E006
+        name: 经皮冠状动脉介入治疗（PCI）
+        operation_type: surgery
+        required: false
+        min_day: 1
+        max_day: 3
+        description: 闭塞血管再通，支架植入（如需要）
+        department: 心内科导管室
+      - code: M003
+        name: 介入术后抗血小板治疗
+        operation_type: medication
+        required: true
+        min_day: 1
+        max_day: 14
+        description: 阿司匹林100mg+氯吡格雷75mg每日一次
+        department: 心内科
+      - code: M004
+        name: 他汀类药物治疗
+        operation_type: medication
+        required: true
+        min_day: 1
+        max_day: 14
+        description: 阿托伐他汀20mg每晚一次
+        department: 心内科
+      - code: T002
+        name: 介入术后护理
+        operation_type: nursing
+        required: true
+        min_day: 1
+        max_day: 4
+        description: 桡动脉/股动脉穿刺点护理，沙袋压迫
+        department: 心内科
+
+  - name: 住院监测与药物治疗
+    phase_type: recovery
+    start_day: 3
+    end_day: 7
+    description: ICU/CCU转普通病房，继续药物治疗，监测并发症
+    operations:
+      - code: E007
+        name: 复查心电图
+        operation_type: examination
+        required: true
+        min_day: 3
+        max_day: 7
+        description: 每日一次，评估心电演变
+        department: 心内科
+      - code: E008
+        name: 复查心肌标志物
+        operation_type: lab_test
+        required: true
+        min_day: 3
+        max_day: 5
+        description: 评估心肌损伤恢复情况
+        department: 检验科
+      - code: T003
+        name: 生命体征监测
+        operation_type: nursing
+        required: true
+        min_day: 3
+        max_day: 10
+        description: 每日两次监测体温、血压、心率
+        department: 心内科
+      - code: M005
+        name: β受体阻滞剂
+        operation_type: medication
+        required: false
+        min_day: 3
+        max_day: 14
+        description: 根据心率调整剂量，如无禁忌症应使用
+        department: 心内科
+      - code: M006
+        name: ACEI/ARB类药物
+        operation_type: medication
+        required: false
+        min_day: 3
+        max_day: 14
+        description: 心功能不全患者优先使用
+        department: 心内科
+      - code: A001
+        name: 心功能评估（LVEF）
+        operation_type: assessment
+        required: true
+        min_day: 5
+        max_day: 7
+        description: 心脏超声评估左室射血分数
+        department: 功能科
+      - code: ED001
+        name: 出院健康教育
+        operation_type: education
+        required: true
+        min_day: 7
+        max_day: 10
+        description: 戒烟、低脂饮食、适度运动、规律用药宣教
+        department: 心内科
+
+  - name: 出院评估与随访安排
+    phase_type: discharge
+    start_day: 10
+    end_day: 14
+    description: 出院前评估，预约随访，完成出院文书
+    operations:
+      - code: E009
+        name: 出院前心电图
+        operation_type: examination
+        required: true
+        min_day: 10
+        max_day: 12
+        description: 评估病情稳定情况
+        department: 心内科
+      - code: E010
+        name: 出院前实验室检查
+        operation_type: lab_test
+        required: true
+        min_day: 10
+        max_day: 12
+        description: 肝肾功能、血脂、血糖
+        department: 检验科
+      - code: A002
+        name: 出院风险评估
+        operation_type: assessment
+        required: true
+        min_day: 10
+        max_day: 12
+        description: GRACE评分评估院外死亡/再发心梗风险
+        department: 心内科
+      - code: A003
+        name: 出院用药指导
+        operation_type: education
+        required: true
+        min_day: 10
+        max_day: 12
+        description: 详细说明每种药物的用法用量、注意事项
+        department: 心内科
+      - code: A004
+        name: 出院计划会议
+        operation_type: assessment
+        required: true
+        min_day: 11
+        max_day: 14
+        description: 主管医师与患者/家属沟通出院安排
+        department: 心内科
+      - code: D001
+        name: 开具出院证明
+        operation_type: discharge
+        required: true
+        min_day: 12
+        max_day: 14
+        description: 完整填写出院小结、疾病证明
+        department: 心内科
+      - code: D002
+        name: 预约出院后随访
+        operation_type: discharge
+        required: true
+        min_day: 12
+        max_day: 14
+        description: 预约1周、1月、3月随访时间
+        department: 心内科
+
+metadata:
+  typical_length_of_stay: 10-14
+  total_cost_estimate: "30000-50000"
+  common_complications:
+    - 心律失常
+    - 心力衰竭
+    - 心源性休克
+    - 心脏破裂
+  quality_indicators:
+    - 门-球时间（door-to-balloon）<90分钟
+    - 住院死亡率<3%
+    - 抗生素使用率（预防性）<10%

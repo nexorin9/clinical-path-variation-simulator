@@ -1,0 +1,79 @@
+# 操作编码映射表
+# 将 HIS 系统中的操作编码映射到标准临床路径编码
+
+code_mappings:
+  # 检查检验类
+  - source_code: "HIS_ECG_001"
+    target_code: "ECG"
+    operation_name: "心电图"
+    category: "examination"
+
+  - source_code: "HIS_ECG_002"
+    target_code: "ECG"
+    operation_name: "心电图"
+    category: "examination"
+
+  - source_code: "HIS_CBC_001"
+    target_code: "LAB_CBC"
+    operation_name: "血常规"
+    category: "lab_test"
+
+  - source_code: "HIS_BIO_001"
+    target_code: "CARDIAC_BIO"
+    operation_name: "心肌标志物"
+    category: "lab_test"
+
+  - source_code: "HIS_LIVER_001"
+    target_code: "LIVER_FUNCTION"
+    operation_name: "肝功能"
+    category: "lab_test"
+
+  - source_code: "HIS_KIDNEY_001"
+    target_code: "KIDNEY_FUNCTION"
+    operation_name: "肾功能"
+    category: "lab_test"
+
+  # 造影手术类
+  - source_code: "HIS_CAG_001"
+    target_code: "CAG"
+    operation_name: "冠状动脉造影"
+    category: "examination"
+
+  - source_code: "HIS_CAG_DIAGNOSTIC"
+    target_code: "CAG"
+    operation_name: "冠状动脉造影"
+    category: "examination"
+
+  - source_code: "HIS_PCI_001"
+    target_code: "PCI"
+    operation_name: "经皮冠状动脉介入治疗"
+    category: "treatment"
+
+  - source_code: "HIS_PCI_STENT"
+    target_code: "PCI"
+    operation_name: "经皮冠状动脉介入治疗（支架）"
+    category: "treatment"
+
+  # 出院评估类
+  - source_code: "HIS_DISCHARGE_001"
+    target_code: "DISCHARGE_ASSESS"
+    operation_name: "出院评估"
+    category: "assessment"
+
+  - source_code: "HIS_DISCHARGE_SUMM"
+    target_code: "DISCHARGE_SUMMARY"
+    operation_name: "出院小结"
+    category: "assessment"
+
+# 分类说明
+# examination: 检查类操作（如心电图、造影、超声等）
+# lab_test: 检验类操作（如血常规、生化、免疫等）
+# treatment: 治疗类操作（如手术、介入、药物治疗等）
+# assessment: 评估类操作（如出院评估、病案评分等）
+# nursing: 护理类操作（如护理评估、健康教育等）
+
+# 使用说明
+# - source_code: HIS 系统中的原始操作编码
+# - target_code: 标准临床路径模板中的操作编码
+# - operation_name: 操作名称（用于日志和错误提示）
+# - category: 操作分类（用于容差配置等）
